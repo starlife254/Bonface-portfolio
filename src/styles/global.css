@@ -224,3 +224,101 @@ footer {
   .avatar { width: 90px; height: 90px; }
   footer { gap: 0.8rem; font-size: 0.7rem; margin-top: 1.5rem; }
 }
+/* =========================================
+   PRINT & PDF EXPORT STYLES
+   ========================================= */
+@media print {
+  /* 1. Reset background and text colors for ink-saving */
+  body, .cv-header, .card, .cv-grid, .container {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* 2. Adjust page margins */
+  @page {
+    margin: 1.5cm;
+    size: A4 portrait;
+  }
+
+  .container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* 3. Hide non-essential elements */
+  .btn-group, .social-link, footer, .social-handles-row, .status-dot, .availability-badge, .avatar {
+    display: none !important;
+  }
+
+  /* 4. Format the Header */
+  .cv-header {
+    border-bottom: 2px solid #000 !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .header-info h1 {
+    background: none !important;
+    -webkit-text-fill-color: #000 !important;
+    color: #000 !important;
+    font-size: 2.2rem !important;
+  }
+  .title-tag {
+    background: none !important;
+    color: #333 !important;
+    padding: 0 !important;
+    font-size: 1rem !important;
+  }
+
+  /* 5. Format the Grid into a single column */
+  .cv-grid {
+    display: block !important;
+  }
+  .card {
+    margin-bottom: 1.5rem !important;
+    padding: 0 !important;
+    page-break-inside: avoid;
+  }
+
+  /* 6. Format Headings */
+  .card h3 {
+    border-left: none !important;
+    border-bottom: 1px solid #ccc !important;
+    padding-left: 0 !important;
+    color: #000 !important;
+    font-size: 1.2rem !important;
+    margin-bottom: 0.8rem !important;
+    text-transform: uppercase;
+  }
+
+  /* 7. Format Text Elements */
+  .exp-title, .ref-name, .project-name, strong {
+    color: #000 !important;
+  }
+  .exp-company, .ref-role, .contact-details a, .contact-details span {
+    color: #333 !important;
+  }
+  .exp-desc, .project-desc {
+    color: #444 !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* 8. Format Skills / Badges */
+  .skill-badge {
+    background: none !important;
+    border: 1px solid #999 !important;
+    color: #000 !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* 9. Format Project Grid for print */
+  .full-width {
+    display: block !important;
+  }
+  .project-card {
+    border: 1px solid #ccc !important;
+    padding: 0.8rem !important;
+    margin-bottom: 1rem !important;
+  }
+}

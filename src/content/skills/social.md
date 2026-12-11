@@ -1,9 +1,9 @@
 ---
 groups:
   - label: "Platforms"
-    items: ["Instagram", "TikTok", "Facebook", "LinkedIn", "X (Twitter)", "WhatsApp Business"]
+    items: ["TikTok", "Instagram", "Facebook", "X (Twitter)"]
   - label: "Content & Community"
-    items: ["Content Calendars", "Reels & Short-Form Video", "Caption Writing", "Community Management", "Influencer Outreach", "UGC Sourcing"]
-  - label: "Growth & Analytics"
-    items: ["Meta Business Suite", "TikTok Analytics", "Hashtag Research", "A/B Testing", "Weekly Reporting", "Paid Boosts"]
+    items: ["Content Calendars", "Reels & Short-Form Video", "Event Publicity", "Community Management", "Photography & Videography"]
+  - label: "Marketing & Growth"
+    items: ["Digital Marketing", "Audience Engagement", "Student Mobilization", "Brand Promotion"]
 ---

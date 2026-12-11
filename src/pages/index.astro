@@ -68,19 +68,6 @@ const p = profile.data;
     <div class="cv-grid">
       <!-- LEFT COLUMN -->
       <div class="left-col">
-	          <div class="card">
-          <h3><i class="fas fa-bullhorn"></i> Social Media Toolkit</h3>
-          {social && social.data.groups.map((group) => (
-            <div style="margin-bottom:1rem;">
-              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.4rem;">
-                {group.label}
-              </div>
-              <div class="skill-items">
-                {group.items.map((s) => <span class="skill-badge">{s}</span>)}
-              </div>
-            </div>
-          ))}
-        </div>
         <div class="card">
           <h3><i class="fas fa-user"></i> Profile Summary</h3>
           <p style="color:#e2e8f0;line-height:1.55;font-size:0.95rem;">{p.bio}</p>
@@ -202,48 +189,11 @@ const p = profile.data;
     </footer>
   </div>
 
+  <!-- SINGLE, CLEAN SCRIPT FOR PDF EXPORT -->
   <script>
-    (function () {
-      const downloadBtn = document.getElementById('downloadPDFBtn');
-
-      async function generatePDF() {
-        const element = document.getElementById('cv-content');
-        if (!element || !(window as any).html2pdf) return;
-
-        const originalBg = document.body.style.backgroundColor;
-        const originalPadding = element.style.padding;
-
-        element.style.padding = '0.5rem';
-        document.body.style.backgroundColor = '#0f1117';
-
-        const opt = {
-          margin: [0.55, 0.55, 0.55, 0.55],
-          filename: 'Karanja_Bonface_Mwangi_CV.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2.2, backgroundColor: '#0f1117', letterRendering: true, logging: false },
-          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-        };
-
-        const originalText = downloadBtn!.innerHTML;
-        downloadBtn!.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Generating PDF...';
-        (downloadBtn as HTMLButtonElement).disabled = true;
-
-        try {
-          await (window as any).html2pdf().set(opt).from(element).save();
-        } catch (err) {
-          console.warn('PDF generation fallback:', err);
-          alert('PDF could not be auto-generated. Use browser print (Ctrl+P) instead.');
-        } finally {
-          downloadBtn!.innerHTML = originalText;
-          (downloadBtn as HTMLButtonElement).disabled = false;
-          element.style.padding = originalPadding;
-          document.body.style.backgroundColor = originalBg;
-        }
-      }
-
-      if (downloadBtn) {
-        downloadBtn.addEventListener('click', generatePDF);
-      }
-    })();
+    document.getElementById('downloadPDFBtn')?.addEventListener('click', () => {
+      // Triggers the browser's native print dialog, applying the @media print CSS
+      window.print();
+    });
   </script>
 </BaseLayout>
