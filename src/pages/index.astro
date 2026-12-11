@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+const profile = await getEntry('profile', 'main');
+const skills = await getEntry('skills', 'main');
+const social = await getEntry('skills', 'social');
+const projects = await getEntry('projects', 'main');
+
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const education = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
+const referees = (await getCollection('referees')).sort((a, b) => a.data.order - b.data.order);
+
+if (!profile || !skills || !social || !projects) {
+  throw new Error('Missing required content entries.');
+}
+
+const p = profile.data;
+---
+
+<BaseLayout title={`${p.name} | ${p.title}`} description={p.bio}>
+  <div class="container" id="cv-content">
+    <!-- HEADER -->
+    <header class="cv-header">
+      <div class="header-flex">
+        <img class="avatar" src={p.photo} alt={p.name} />
+        <div class="header-info">
+          <h1>{p.name}</h1>
+          <div class="title-tag">
+            <i class="fas fa-laptop-code"></i> {p.title} | {p.tagline}
+          </div>
+
+          <div class="contact-details">
+            <span><i class="fas fa-phone-alt"></i> {p.phone}</span>
+            <span><i class="fas fa-envelope"></i> {p.email}</span>
+            <span><i class="fas fa-map-marker-alt"></i> {p.location}</span>
+            <a href={p.github} target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+
+          <div class="social-handles-row">
+            <span class="social-label"><i class="fas fa-share-alt"></i> Connect & Follow:</span>
+            <a class="social-link tiktok" href={p.tiktok} target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-tiktok"></i> @uoemstarlife
+            </a>
+            <a class="social-link instagram" href={p.instagram} target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i> @uoemstarlife
+            </a>
+            <a class="social-link github" href={p.github} target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn-pdf" id="downloadPDFBtn">
+              <i class="fas fa-file-pdf"></i> Export as PDF
+            </button>
+            <a href={p.github} target="_blank" rel="noopener" class="github-btn">
+              <i class="fab fa-github"></i> GitHub Portfolio
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- GRID -->
+    <div class="cv-grid">
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+	          <div class="card">
+          <h3><i class="fas fa-bullhorn"></i> Social Media Toolkit</h3>
+          {social && social.data.groups.map((group) => (
+            <div style="margin-bottom:1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.4rem;">
+                {group.label}
+              </div>
+              <div class="skill-items">
+                {group.items.map((s) => <span class="skill-badge">{s}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-user"></i> Profile Summary</h3>
+          <p style="color:#e2e8f0;line-height:1.55;font-size:0.95rem;">{p.bio}</p>
+          <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;">
+            <span class="availability-badge">
+              <span class="status-dot"></span> {p.availability}
+            </span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-code"></i> Core Competencies</h3>
+          {skills.data.groups.map((group) => (
+            <div style="margin-bottom:1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.4rem;">
+                {group.label}
+              </div>
+              <div class="skill-items">
+                {group.items.map((s) => <span class="skill-badge">{s}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-graduation-cap"></i> Education & Certifications</h3>
+          {education.map((e) => (
+            <div class="exp-item">
+              <div class="exp-title">{e.data.title}</div>
+              <div class="exp-company">{e.data.institution}</div>
+              <div class="exp-date">{e.data.period}</div>
+              {e.data.description && <div class="exp-desc">{e.data.description}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <div class="card">
+          <h3><i class="fas fa-briefcase"></i> Professional Experience</h3>
+          {experience.map((x) => (
+            <div class="exp-item">
+              <div class="exp-title">{x.data.role}</div>
+              <div class="exp-company">{x.data.company}</div>
+              <div class="exp-date">
+                {x.data.startDate} – {x.data.current ? 'Present' : x.data.endDate}
+              </div>
+              <div class="exp-desc">{x.data.description}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-address-card"></i> Professional Referees</h3>
+          {referees.map((r) => (
+            <div class="exp-item">
+              <div class="ref-name">{r.data.name}</div>
+              <div class="ref-role">{r.data.role}</div>
+              <div style="font-size:0.85rem;color:#cbd5e1;">
+                <i class="fas fa-phone-alt"></i> {r.data.phone}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- FULL WIDTH -->
+      <div class="full-width">
+        <div class="card">
+          <h3><i class="fab fa-github-alt"></i> Featured Projects</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+            {projects.data.items.map((pr) => (
+              <div class="project-card">
+                <div class="project-name">{pr.name}</div>
+                <div class="project-desc">{pr.description}</div>
+                <div class="skill-items" style="margin-bottom:0.6rem;">
+                  {pr.tech.map((t) => (
+                    <span class="skill-badge" style="font-size:0.7rem;padding:0.2rem 0.7rem;">{t}</span>
+                  ))}
+                </div>
+                <div class="project-links">
+                  {pr.repo && (
+                    <a href={pr.repo} target="_blank" rel="noopener">
+                      <i class="fab fa-github"></i> Repo
+                    </a>
+                  )}
+                  {pr.demo && (
+                    <a href={pr.demo} target="_blank" rel="noopener">
+                      <i class="fas fa-external-link-alt"></i> Demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="stats-row">
+            {projects.data.stats.map((s) => (
+              <span><strong>{s.value}</strong> {s.label}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;">
+            <div><i class="fas fa-language" style="color:var(--warm-primary);"></i> <strong>Languages:</strong> {p.languages}</div>
+            <div><i class="fas fa-heart" style="color:var(--warm-primary);"></i> <strong>Interests:</strong> {p.interests}</div>
+            <div><i class="fas fa-calendar-alt"></i> Last Updated: {p.lastUpdated}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span><i class="fas fa-code"></i> Built with Astro + Decap CMS</span>
+      <span><i class="fas fa-mobile-alt"></i> Fully responsive & print-friendly</span>
+      <span><i class="fas fa-heart" style="color:#fdba74;"></i> {p.name}</span>
+      <span><i class="fab fa-tiktok"></i> @uoemstarlife | <i class="fab fa-instagram"></i> @uoemstarlife</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const downloadBtn = document.getElementById('downloadPDFBtn');
+
+      async function generatePDF() {
+        const element = document.getElementById('cv-content');
+        if (!element || !(window as any).html2pdf) return;
+
+        const originalBg = document.body.style.backgroundColor;
+        const originalPadding = element.style.padding;
+
+        element.style.padding = '0.5rem';
+        document.body.style.backgroundColor = '#0f1117';
+
+        const opt = {
+          margin: [0.55, 0.55, 0.55, 0.55],
+          filename: 'Karanja_Bonface_Mwangi_CV.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2.2, backgroundColor: '#0f1117', letterRendering: true, logging: false },
+          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+        };
+
+        const originalText = downloadBtn!.innerHTML;
+        downloadBtn!.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Generating PDF...';
+        (downloadBtn as HTMLButtonElement).disabled = true;
+
+        try {
+          await (window as any).html2pdf().set(opt).from(element).save();
+        } catch (err) {
+          console.warn('PDF generation fallback:', err);
+          alert('PDF could not be auto-generated. Use browser print (Ctrl+P) instead.');
+        } finally {
+          downloadBtn!.innerHTML = originalText;
+          (downloadBtn as HTMLButtonElement).disabled = false;
+          element.style.padding = originalPadding;
+          document.body.style.backgroundColor = originalBg;
+        }
+      }
+
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', generatePDF);
+      }
+    })();
+  </script>
+</BaseLayout>

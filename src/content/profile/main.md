@@ -1,0 +1,17 @@
+﻿---
+name: "Karanja Bonface Mwangi"
+title: "Social Media Manager & Full Stack Developer"
+tagline: "Content Strategy · Community Growth · Web Development"
+email: "starlife705official@gmail.com"
+phone: "+254 710 114 390"
+location: "Thika, Kenya"
+github: "https://github.com/starlife254"
+tiktok: "https://www.tiktok.com/@uoemstarlife"
+instagram: "https://www.instagram.com/uoemstarlife"
+photo: "/images/photo.jpeg"
+bio: "Social Media Manager and Full Stack Developer who builds engaged online communities and the tools behind them. I plan content calendars, grow audiences with data-driven campaigns, and ship the web apps that support the brand — currently growing Instagram engagement by 78% and driving 50%+ reach lifts across agency clients."
+availability: "Open for opportunities"
+languages: "English (Fluent), Swahili (Native)"
+interests: "Open Source, UI Engineering, Digital Art, Tech Mentorship"
+lastUpdated: "December 2025"
+---
