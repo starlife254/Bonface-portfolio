@@ -1,0 +1,137 @@
+backend:
+  name: github
+  branch: main
+  repo: starlife254/Bonface-portfolio
+  base_url: https://bonface-portfolio.vercel.app
+  auth_endpoint: oauth
+
+media_folder: "public/images"
+public_folder: "/images"
+
+site_url: https://bonface-portfolio.vercel.app
+display_url: https://bonface-portfolio.vercel.app
+
+collections:
+  - name: "profile"
+    label: "Profile"
+    files:
+      - name: "main"
+        label: "Main Profile"
+        file: "src/content/profile/main.md"
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: title, label: Primary Title, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: photo, label: Photo, widget: image }
+          - { name: bio, label: Bio, widget: text }
+          - { name: email, label: Email, widget: string }
+          - { name: phone, label: Phone, widget: string }
+          - { name: location, label: Location, widget: string }
+          - { name: github, label: GitHub URL, widget: string }
+          - { name: tiktok, label: TikTok URL, widget: string }
+          - { name: instagram, label: Instagram URL, widget: string }
+          - { name: availability, label: Availability Badge, widget: string }
+          - { name: languages, label: Languages, widget: string }
+          - { name: interests, label: Interests, widget: string }
+          - { name: lastUpdated, label: Last Updated, widget: string }
+          - { name: body, label: Body (optional), widget: markdown, required: false }
+
+  - name: "experience"
+    label: "Experience"
+    folder: "src/content/experience"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: order, label: Order, widget: number, default: 1 }
+      - { name: role, label: Role, widget: string }
+      - { name: company, label: Company, widget: string }
+      - { name: startDate, label: Start Date, widget: string }
+      - { name: endDate, label: End Date, widget: string }
+      - { name: current, label: Current role?, widget: boolean, default: false }
+      - { name: description, label: Description, widget: text }
+      - { name: body, label: Body (optional), widget: markdown, required: false }
+
+  - name: "education"
+    label: "Education"
+    folder: "src/content/education"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: order, label: Order, widget: number, default: 1 }
+      - { name: title, label: Title, widget: string }
+      - { name: institution, label: Institution, widget: string }
+      - { name: period, label: Period, widget: string }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: body, label: Body (optional), widget: markdown, required: false }
+
+  - name: "skills"
+    label: "Skills"
+    files:
+      - name: "main"
+        label: "Core Skills"
+        file: "src/content/skills/main.md"
+        fields:
+          - name: groups
+            label: Groups
+            widget: list
+            fields:
+              - { name: label, label: Group Label, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+          - { name: body, label: Body (optional), widget: markdown, required: false }
+
+      - name: "social"
+        label: "Social Media Toolkit"
+        file: "src/content/skills/social.md"
+        fields:
+          - name: groups
+            label: Groups
+            widget: list
+            fields:
+              - { name: label, label: Group Label, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+          - { name: body, label: Body (optional), widget: markdown, required: false }
+
+  - name: "referees"
+    label: "Referees"
+    folder: "src/content/referees"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: order, label: Order, widget: number, default: 1 }
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: phone, label: Phone, widget: string }
+      - { name: body, label: Body (optional), widget: markdown, required: false }
+
+  - name: "projects"
+    label: "Projects"
+    files:
+      - name: "main"
+        label: "Projects & Stats"
+        file: "src/content/projects/main.md"
+        fields:
+          - name: items
+            label: Projects
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: repo, label: Repo URL, widget: string, required: false }
+              - { name: demo, label: Demo URL, widget: string, required: false }
+              - name: tech
+                label: Tech Stack
+                widget: list
+                field: { name: item, label: Item, widget: string }
+          - name: stats
+            label: Stats
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }
+          - { name: body, label: Body (optional), widget: markdown, required: false }

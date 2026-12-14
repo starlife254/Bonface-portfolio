@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vercel": "^12.0.1",
     "astro": "^7.4.14",
     "astro-decap-cms-oauth": "^0.6.0"
   }
