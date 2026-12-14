@@ -20,7 +20,7 @@ items:
       - Decap CMS
 stats:
   - label: Brand followers
-    value: 30K+
+    value: 31K+
   - label: Client collaborations
     value: 15+
   - label: Content Creator Award
