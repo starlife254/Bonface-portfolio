@@ -8,7 +8,7 @@ bio: A highly motivated BSc. IT graduate at the University of Embu with strong
   @uoemstarlife brand (30K+ followers across TikTok, Instagram, and Facebook).
   Passionate about leveraging technology, content creation, and communication to
   promote organizational growth and community engagement.
-email: mwangibonface@embuni.ac.ke
+email: mwangibonface705@gmail.com
 phone: 0702390565 / 0710114390
 location: Thika, Kenya
 github: https://github.com/starlife254
@@ -16,6 +16,7 @@ tiktok: https://www.tiktok.com/@uoemstarlife
 instagram: https://www.instagram.com/uoemstarlife
 availability: Seeking internship & opportunities
 languages: English, Kiswahili, Kikuyu
-interests: Student Leadership, Web Development, Event Publicity, Tech Mentorship
-lastUpdated: May 2026
+interests: Student Leadership, Web Development, Event Publicity, Content
+  Creation, Tech Mentorship
+lastUpdated: Dec 2026
 ---
