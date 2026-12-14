@@ -1,6 +1,6 @@
 ---
 name: Karanja Bonface Mwangi
-title: IT Student | Social Media Manager
+title: Bsc.IT Graduate | Social Media Manager
 tagline: Founder of @uoemstarlife (31K+ Followers) | Digital Creator
 photo: /images/photo.jpeg
 bio: A highly motivated BSc. IT graduate at the University of Embu with strong
