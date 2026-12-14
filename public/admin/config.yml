@@ -2,9 +2,10 @@ backend:
   name: github
   branch: main
   repo: starlife254/Bonface-portfolio
+  site_domain: bonface-portfolio.vercel.app
   base_url: https://bonface-portfolio.vercel.app
   auth_endpoint: oauth
-
+  
 media_folder: "public/images"
 public_folder: "/images"
 
