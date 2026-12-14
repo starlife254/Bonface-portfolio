@@ -2,6 +2,6 @@
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://yourname.netlify.app',
+  site: 'https://bonface-portfolio.vercel.app',
   integrations: [sitemap()],
 });

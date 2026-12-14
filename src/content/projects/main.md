@@ -1,14 +1,19 @@
 ﻿---
 items:
-  - name: "Add your first project"
-    description: "Replace this with a real project  name, one-line description, tech stack, repo + demo links."
+  - name: "UOEM Starlife Brand"
+    description: "Built and managed a 30,000+ follower social media brand across TikTok, Instagram, and Facebook promoting University of Embu activities and student life."
     repo: "https://github.com/starlife254"
-    tech: ["Replace", "Me"]
+    tech: ["Content Strategy", "Video Editing", "Community Management"]
+  - name: "Bonface Portfolio"
+    description: "This very portfolio — a fully responsive Astro site with dark mode, print-optimized CV export, and content collections."
+    repo: "https://github.com/starlife254/Bonface-portfolio"
+    demo: "https://bonface-portfolio.vercel.app"
+    tech: ["Astro", "TypeScript", "Decap CMS"]
 stats:
-  - label: "Live projects"
-    value: "8+"
+  - label: "Brand followers"
+    value: "30K+"
   - label: "Client collaborations"
     value: "15+"
-  - label: "Top performer award"
-    value: "'24"
+  - label: "Content Creator Award"
+    value: "'25"
 ---
